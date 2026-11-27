@@ -1,0 +1,46 @@
+{
+  "name": "dsh-project-starter",
+  "version": "1.0.0",
+  "description": "Project Starter project bootstrap and development specification skill for DeepSeek Harness",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "assets",
+    "locale/*.json",
+    "icon.svg",
+    "scripts/sync-assets.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "ChaseRabbit",
+  "homepage": "https://github.com/ChaseRabbit/project-starter",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChaseRabbit/project-starter.git",
+    "directory": "dsh"
+  },
+  "keywords": ["dsh", "skill", "project-starter", "workflow", "项目启动"],
+  "engines": { "dsh": "0.2.2-rc.5" },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-skill": "0.2.2-rc.5",
+    "@deepseek-ai/cordis": "4.1.0"
+  },
+  "devDependencies": { "js-yaml": "^4.3.2" },
+  "scripts": {
+    "sync-assets": "node ./scripts/sync-assets.mjs",
+    "prepack": "node ./scripts/sync-assets.mjs",
+    "test": "node --test ./test/bundle.test.mjs"
+  },
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

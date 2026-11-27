@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Project Starter",
+    "description": "Provides the project-starter skill, instructing the Agent to read the packaged specification before discussing requirements, following three approval gates, independent review and black-box testing. Invoke project-starter with an explicit project location; never use the plugin directory as that location. Invocation alone does not authorize development, pushing or deployment. Missing toolchains follow the specification and current permissions with user notification. This bundle does not enable a market, preset an index or initialize projects by itself. Only local API tests against DSH 0.2.2-rc.5 have been performed; live installation, UI and model behavior require acceptance testing."
+  }
+}

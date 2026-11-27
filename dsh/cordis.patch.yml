@@ -1,0 +1,4 @@
+- insert:
+    - id: chaserabbit-project-starter-skill
+      name: dsh-project-starter
+      config: {}
