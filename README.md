@@ -1,3 +1,4 @@
+[![npm version](https://img.shields.io/npm/v/dsh-project-starter)](https://www.npmjs.com/package/dsh-project-starter)
 # project-starter
 
 一份遵循 [Agent Skills 开放标准](https://agentskills.io) 的通用项目启动与开发规范。
