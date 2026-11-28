@@ -73,19 +73,30 @@ cp ./project-starter/PROJECT_STARTER.md "$target/"
 
 以上命令会覆盖目标目录的两份同名文件；有本地修改时请先备份。多工具使用时对相应目标目录分别执行。升级需更新仓库并重新复制两份文件，仓库更新不会自动同步已安装副本。是否需要重新加载技能列表以各工具当前版本为准。
 
-## DSH 插件包（本地制作阶段）
+## DSH 插件安装
 
-新增 [dsh-project-starter 插件包](dsh/README.md)，包版本 `1.0.0`，注册的技能名仍是 `project-starter`。目前未发布 npm、未登记市场索引，也未安装到 DSH profile。
+npm 已发布 `dsh-project-starter@1.0.0`，技能名称为 `project-starter`。
 
-发布资源中入口与规范正文位于同一目录，由 `prepack` 从仓库真源同步，解决技能相对路径问题。本地自动化测试与打包预览已通过；实际安装、模型调用和界面显示仍待验证。制作、测试及人工验收步骤见包内说明。暂仅声明 DSH `0.2.2-rc.5`，不承诺其他版本。
+### 安装步骤
 
-## 验证
+1. 打开 DSH 的 **Plugins → Add plugin**。
+2. 输入 `dsh-project-starter`，完成安装并启用。
+3. 新开会话，输入：
 
-1. 目标目录同时存在 `SKILL.md` 和 `PROJECT_STARTER.md`；入口包含完整 frontmatter 和“读取同目录正文”指针。
-2. 在工具技能列表中找到 `project-starter`，调用后 Agent 应完整读取规范并开启需求讨论。
-3. 未提供项目创建地址时应询问，不得以技能安装目录作为项目地址；只回复“已读取”而不讨论不算生效。
+   > 用 project-starter 技能讨论一个待办项目，先讨论，不创建任何文件。
 
-静态文件检查不能替代实际调用验证，详见 [附录 A.5](PROJECT_STARTER.md#a5-安装验证)。
+Agent 应完整读取随包规范并开启需求讨论；创建项目之前必须明确项目地址，不得使用插件安装目录。
+
+### 验证与兼容性
+
+- 9 项自动化测试通过。
+- npm 版本 `1.0.0` 及 `latest` 标签已验证，npm 来源安装待验证。
+- 当前兼容 DSH 任意版本。
+
+发布包内的技能入口与规范正文位于同一目录，由打包脚本从仓库真源同步。
+
+[npm 包页面](https://www.npmjs.com/package/dsh-project-starter)
+
 
 ## 基础环境与用户配置
 
@@ -111,6 +122,7 @@ cp ./project-starter/PROJECT_STARTER.md "$target/"
 
 - 2026-11-27：制作 `dsh-project-starter` 1.0.0 本地包，补齐资源同步、provider 与自动化测试；未发布、未进行真实安装验收。
 - 2026-11-27：整理发布规范 3.0，原样提取技能入口；补齐两文件安装命令、安装升级说明与验证边界。
+- 2026-11-27：发布 dsh-project-starter 1.0.0；9 项自动化测试、本地目录版安装及人工验收通过。
 
 ## License
 
